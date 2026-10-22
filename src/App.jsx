@@ -1,0 +1,633 @@
+import { useEffect, useState } from "react";
+import {
+  FaCut,
+  FaUser,
+  FaUserTie,
+  FaCalendarAlt,
+  FaClock,
+  FaCheck,
+  FaTimes,
+  FaSignOutAlt,
+  FaTrash,
+} from "react-icons/fa";
+
+import "./App.css";
+
+function App() {
+  const [tipoLogin, setTipoLogin] = useState("cliente");
+  const [usuario, setUsuario] = useState(null);
+
+  const [nome, setNome] = useState("");
+  const [senha, setSenha] = useState("");
+
+  const [servico, setServico] = useState("");
+  const [data, setData] = useState("");
+  const [hora, setHora] = useState("");
+
+  const [agendamentos, setAgendamentos] = useState(() => {
+    const dados = localStorage.getItem("agendamentosBarbearia");
+    return dados ? JSON.parse(dados) : [];
+  });
+
+  const servicos = [
+    {
+      id: 1,
+      nome: "Corte Masculino",
+      preco: 30,
+    },
+    {
+      id: 2,
+      nome: "Barba",
+      preco: 20,
+    },
+    {
+      id: 3,
+      nome: "Corte + Barba",
+      preco: 45,
+    },
+    {
+      id: 4,
+      nome: "Sobrancelha",
+      preco: 10,
+    },
+    {
+      id: 5,
+      nome: "Pezinho",
+      preco: 10,
+    },
+  ];
+
+  useEffect(() => {
+    localStorage.setItem(
+      "agendamentosBarbearia",
+      JSON.stringify(agendamentos)
+    );
+  }, [agendamentos]);
+
+  // ==============================
+  // LOGIN
+  // ==============================
+
+  function fazerLogin(e) {
+    e.preventDefault();
+
+    if (!nome || !senha) {
+      alert("Preencha nome e senha.");
+      return;
+    }
+
+    // Login simples apenas para demonstração.
+    // Depois isso será substituído pelo backend.
+
+    if (tipoLogin === "barbeiro") {
+      if (nome === "barbeiro" && senha === "1234") {
+        setUsuario({
+          nome: "Barbeiro",
+          tipo: "barbeiro",
+        });
+      } else {
+        alert("Login do barbeiro incorreto.");
+      }
+
+      return;
+    }
+
+    setUsuario({
+      nome: nome,
+      tipo: "cliente",
+    });
+  }
+
+  function logout() {
+    setUsuario(null);
+    setNome("");
+    setSenha("");
+  }
+
+  // ==============================
+  // AGENDAMENTO
+  // ==============================
+
+  function criarAgendamento(e) {
+    e.preventDefault();
+
+    if (!servico || !data || !hora) {
+      alert("Preencha todos os campos.");
+      return;
+    }
+
+    const horarioOcupado = agendamentos.some(
+      (item) =>
+        item.data === data &&
+        item.hora === hora &&
+        item.status !== "Cancelado"
+    );
+
+    if (horarioOcupado) {
+      alert("Esse horário já está ocupado.");
+      return;
+    }
+
+    const servicoSelecionado = servicos.find(
+      (item) => item.id === Number(servico)
+    );
+
+    const novoAgendamento = {
+      id: Date.now(),
+
+      cliente: usuario.nome,
+
+      servico: servicoSelecionado.nome,
+
+      preco: servicoSelecionado.preco,
+
+      data,
+
+      hora,
+
+      status: "Pendente",
+    };
+
+    setAgendamentos([...agendamentos, novoAgendamento]);
+
+    setServico("");
+    setData("");
+    setHora("");
+
+    alert("Agendamento realizado!");
+  }
+
+  // ==============================
+  // BARBEIRO
+  // ==============================
+
+  function confirmarAgendamento(id) {
+    const atualizados = agendamentos.map((item) =>
+      item.id === id
+        ? {
+            ...item,
+            status: "Confirmado",
+          }
+        : item
+    );
+
+    setAgendamentos(atualizados);
+  }
+
+  function cancelarAgendamento(id) {
+    const atualizados = agendamentos.map((item) =>
+      item.id === id
+        ? {
+            ...item,
+            status: "Cancelado",
+          }
+        : item
+    );
+
+    setAgendamentos(atualizados);
+  }
+
+  function excluirAgendamento(id) {
+    const confirmar = window.confirm(
+      "Deseja realmente excluir este agendamento?"
+    );
+
+    if (!confirmar) {
+      return;
+    }
+
+    setAgendamentos(
+      agendamentos.filter((item) => item.id !== id)
+    );
+  }
+
+  // ==============================
+  // TELA DE LOGIN
+  // ==============================
+
+  if (!usuario) {
+    return (
+      <div className="login-page">
+
+        <div className="login-box">
+
+          <div className="logo">
+            <FaCut />
+            <h1>Barbearia</h1>
+          </div>
+
+          <p>Entre para acessar o sistema</p>
+
+          <div className="tipo-login">
+
+            <button
+              className={
+                tipoLogin === "cliente"
+                  ? "ativo"
+                  : ""
+              }
+              onClick={() =>
+                setTipoLogin("cliente")
+              }
+            >
+              <FaUser />
+
+              Cliente
+            </button>
+
+            <button
+              className={
+                tipoLogin === "barbeiro"
+                  ? "ativo"
+                  : ""
+              }
+              onClick={() =>
+                setTipoLogin("barbeiro")
+              }
+            >
+              <FaUserTie />
+
+              Barbeiro
+            </button>
+
+          </div>
+
+          <form onSubmit={fazerLogin}>
+
+            <label>Usuário</label>
+
+            <input
+              type="text"
+              placeholder={
+                tipoLogin === "barbeiro"
+                  ? "barbeiro"
+                  : "Digite seu nome"
+              }
+              value={nome}
+              onChange={(e) =>
+                setNome(e.target.value)
+              }
+            />
+
+            <label>Senha</label>
+
+            <input
+              type="password"
+              placeholder="Digite sua senha"
+              value={senha}
+              onChange={(e) =>
+                setSenha(e.target.value)
+              }
+            />
+
+            <button
+              type="submit"
+              className="btn-principal"
+            >
+              Entrar
+            </button>
+
+          </form>
+
+          {tipoLogin === "barbeiro" && (
+            <div className="login-teste">
+              Login de teste:
+              <br />
+              usuário: <strong>barbeiro</strong>
+              <br />
+              senha: <strong>1234</strong>
+            </div>
+          )}
+
+        </div>
+
+      </div>
+    );
+  }
+
+  // ==============================
+  // PAINEL CLIENTE
+  // ==============================
+
+  if (usuario.tipo === "cliente") {
+
+    const meusAgendamentos =
+      agendamentos.filter(
+        (item) =>
+          item.cliente === usuario.nome
+      );
+
+    return (
+      <div className="app">
+
+        <header>
+
+          <div>
+            <FaCut />
+
+            <strong>
+              Barbearia
+            </strong>
+          </div>
+
+          <div>
+
+            <span>
+              Olá, {usuario.nome}
+            </span>
+
+            <button onClick={logout}>
+              <FaSignOutAlt />
+              Sair
+            </button>
+
+          </div>
+
+        </header>
+
+        <main>
+
+          <h1>
+            Agendar horário
+          </h1>
+
+          <form
+            className="form-agendamento"
+            onSubmit={criarAgendamento}
+          >
+
+            <label>
+              Serviço
+            </label>
+
+            <select
+              value={servico}
+              onChange={(e) =>
+                setServico(e.target.value)
+              }
+            >
+
+              <option value="">
+                Selecione um serviço
+              </option>
+
+              {servicos.map((item) => (
+                <option
+                  key={item.id}
+                  value={item.id}
+                >
+                  {item.nome} - R$ {item.preco}
+                </option>
+              ))}
+
+            </select>
+
+            <label>
+              <FaCalendarAlt />
+              Data
+            </label>
+
+            <input
+              type="date"
+              value={data}
+              onChange={(e) =>
+                setData(e.target.value)
+              }
+            />
+
+            <label>
+              <FaClock />
+              Horário
+            </label>
+
+            <input
+              type="time"
+              value={hora}
+              onChange={(e) =>
+                setHora(e.target.value)
+              }
+            />
+
+            <button
+              className="btn-principal"
+              type="submit"
+            >
+              <FaCalendarAlt />
+
+              Agendar
+            </button>
+
+          </form>
+
+          <section>
+
+            <h2>
+              Meus agendamentos
+            </h2>
+
+            {meusAgendamentos.length === 0 ? (
+
+              <p>
+                Você ainda não possui agendamentos.
+              </p>
+
+            ) : (
+
+              <div className="lista-agendamentos">
+
+                {meusAgendamentos.map(
+                  (item) => (
+
+                    <div
+                      className="card-agendamento"
+                      key={item.id}
+                    >
+
+                      <h3>
+                        {item.servico}
+                      </h3>
+
+                      <p>
+                        <FaCalendarAlt />
+                        {" "}
+                        {item.data}
+                      </p>
+
+                      <p>
+                        <FaClock />
+                        {" "}
+                        {item.hora}
+                      </p>
+
+                      <p>
+                        R$ {item.preco}
+                      </p>
+
+                      <span
+                        className={`status ${item.status.toLowerCase()}`}
+                      >
+                        {item.status}
+                      </span>
+
+                    </div>
+
+                  )
+                )}
+
+              </div>
+            )}
+
+          </section>
+
+        </main>
+
+      </div>
+    );
+  }
+
+  // ==============================
+  // PAINEL BARBEIRO
+  // ==============================
+
+  return (
+    <div className="app">
+
+      <header>
+
+        <div>
+          <FaCut />
+
+          <strong>
+            Painel do Barbeiro
+          </strong>
+        </div>
+
+        <button onClick={logout}>
+          <FaSignOutAlt />
+          Sair
+        </button>
+
+      </header>
+
+      <main>
+
+        <h1>
+          Agendamentos
+        </h1>
+
+        <p>
+          Consulte, confirme ou cancele os horários
+          solicitados pelos clientes.
+        </p>
+
+        {agendamentos.length === 0 ? (
+
+          <p>
+            Nenhum agendamento encontrado.
+          </p>
+
+        ) : (
+
+          <div className="lista-agendamentos">
+
+            {agendamentos.map((item) => (
+
+              <div
+                className="card-agendamento"
+                key={item.id}
+              >
+
+                <h3>
+                  {item.cliente}
+                </h3>
+
+                <p>
+                  <strong>Serviço:</strong>{" "}
+                  {item.servico}
+                </p>
+
+                <p>
+                  <FaCalendarAlt />
+                  {" "}
+                  {item.data}
+                </p>
+
+                <p>
+                  <FaClock />
+                  {" "}
+                  {item.hora}
+                </p>
+
+                <p>
+                  <strong>Valor:</strong>{" "}
+                  R$ {item.preco}
+                </p>
+
+                <p>
+                  Status:
+                  {" "}
+                  <span
+                    className={`status ${item.status.toLowerCase()}`}
+                  >
+                    {item.status}
+                  </span>
+                </p>
+
+                <div className="acoes">
+
+                  {item.status === "Pendente" && (
+                    <>
+                      <button
+                        className="btn-confirmar"
+                        onClick={() =>
+                          confirmarAgendamento(
+                            item.id
+                          )
+                        }
+                      >
+                        <FaCheck />
+                        Confirmar
+                      </button>
+
+                      <button
+                        className="btn-cancelar"
+                        onClick={() =>
+                          cancelarAgendamento(
+                            item.id
+                          )
+                        }
+                      >
+                        <FaTimes />
+                        Cancelar
+                      </button>
+                    </>
+                  )}
+
+                  <button
+                    className="btn-excluir"
+                    onClick={() =>
+                      excluirAgendamento(
+                        item.id
+                      )
+                    }
+                  >
+                    <FaTrash />
+                    Excluir
+                  </button>
+
+                </div>
+
+              </div>
+
+            ))}
+
+          </div>
+        )}
+
+      </main>
+
+    </div>
+  );
+}
+
+export default App;
