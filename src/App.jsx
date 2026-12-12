@@ -213,7 +213,7 @@ function App() {
 
           <div className="logo">
             <FaCut />
-            <h1>Barbearia</h1>
+            <h1>Barbearia Alfa</h1>
           </div>
 
           <p>Entre para acessar o sistema</p>
