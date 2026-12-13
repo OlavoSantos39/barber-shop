@@ -9,6 +9,8 @@ import {
   FaTimes,
   FaSignOutAlt,
   FaTrash,
+  FaEye,
+  FaEyeSlash,
 } from "react-icons/fa";
 
 import "./App.css";
@@ -19,6 +21,7 @@ function App() {
 
   const [nome, setNome] = useState("");
   const [senha, setSenha] = useState("");
+  const [mostrarSenha, setMostrarSenha] = useState(false);
 
   const [servico, setServico] = useState("");
   const [data, setData] = useState("");
@@ -98,11 +101,12 @@ function App() {
     });
   }
 
-  function logout() {
-    setUsuario(null);
-    setNome("");
-    setSenha("");
-  }
+function logout() {
+  setUsuario(null);
+  setNome("");
+  setSenha("");
+  setMostrarSenha(false);
+}
 
   // ==============================
   // AGENDAMENTO
@@ -283,15 +287,28 @@ if (!usuario) {
 
             <label htmlFor="senha">Senha</label>
 
-            <input
-              id="senha"
-              type="password"
-              placeholder="Digite sua senha"
-              value={senha}
-              onChange={(e) => setSenha(e.target.value)}
-              autoComplete="current-password"
-              required
-            />
+          <div className="campo-senha">
+
+  <input
+    id="senha"
+    type={mostrarSenha ? "text" : "password"}
+    placeholder="Digite sua senha"
+    value={senha}
+    onChange={(e) => setSenha(e.target.value)}
+    autoComplete="current-password"
+    required
+  />
+
+  <button
+    type="button"
+    className="btn-mostrar-senha"
+    onClick={() => setMostrarSenha(!mostrarSenha)}
+    aria-label={mostrarSenha ? "Ocultar senha" : "Mostrar senha"}
+  >
+    {mostrarSenha ? <FaEyeSlash /> : <FaEye />}
+  </button>
+
+</div>
 
             <button
               type="submit"
