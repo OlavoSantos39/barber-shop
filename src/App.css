@@ -1067,3 +1067,16 @@ main h2 {
 .login-area .btn-principal:active {
   transform: translateY(0);
 }
+
+/* Rodapé institucional */
+
+.login-footer {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
