@@ -22,6 +22,7 @@ function App() {
   const [nome, setNome] = useState("");
   const [senha, setSenha] = useState("");
   const [mostrarSenha, setMostrarSenha] = useState(false);
+  const [erroLogin, setErroLogin] = useState("");
 
   const [servico, setServico] = useState("");
   const [data, setData] = useState("");
@@ -71,8 +72,38 @@ function App() {
   // LOGIN
   // ==============================
 
-  function fazerLogin(e) {
-    e.preventDefault();
+function fazerLogin(e) {
+  e.preventDefault();
+
+  setErroLogin("");
+
+  if (!nome.trim() || !senha.trim()) {
+    setErroLogin("Preencha todos os campos.");
+    return;
+  }
+
+  // Autenticação demonstrativa do barbeiro
+
+  if (tipoLogin === "barbeiro") {
+    if (nome === "barbeiro" && senha === "1234") {
+      setUsuario({
+        nome: "Barbeiro",
+        tipo: "barbeiro",
+      });
+    } else {
+      setErroLogin("Usuário ou senha incorretos.");
+    }
+
+    return;
+  }
+
+  // Autenticação demonstrativa do cliente
+
+  setUsuario({
+    nome: nome.trim(),
+    tipo: "cliente",
+  });
+}
 
     if (!nome || !senha) {
       alert("Preencha nome e senha.");
@@ -106,6 +137,7 @@ function logout() {
   setNome("");
   setSenha("");
   setMostrarSenha(false);
+  setErroLogin("");
 }
 
   // ==============================
@@ -310,6 +342,11 @@ if (!usuario) {
 
 </div>
 
+            {erroLogin && (
+  <div className="mensagem-erro" role="alert">
+    {erroLogin}
+  </div>
+)}
             <button
               type="submit"
               className="btn-principal"
