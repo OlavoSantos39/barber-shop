@@ -205,48 +205,63 @@ function App() {
   // TELA DE LOGIN
   // ==============================
 
-  if (!usuario) {
-    return (
-      <div className="login-page">
+if (!usuario) {
+  return (
+    <div className="login-page">
 
+      <div className="login-banner">
+        <div className="banner-content">
+
+          <span className="banner-tag">
+            ESTILO E PERSONALIDADE
+          </span>
+
+          <h1>
+            Seu estilo.<br />
+            Sua identidade.
+          </h1>
+
+          <p>
+            Agende seu próximo corte com praticidade,
+            conforto e qualidade.
+          </p>
+
+        </div>
+      </div>
+
+      <div className="login-area">
         <div className="login-box">
 
           <div className="logo">
             <FaCut />
-            <h1>Barbearia Alfa</h1>
+            <div>
+              <h1>Connect</h1>
+              <span>BARBER SHOP</span>
+            </div>
           </div>
 
-          <p>Entre para acessar o sistema</p>
+          <div className="login-intro">
+            <h2>Bem-vindo!</h2>
+            <p>Acesse sua conta para continuar.</p>
+          </div>
 
           <div className="tipo-login">
 
             <button
-              className={
-                tipoLogin === "cliente"
-                  ? "ativo"
-                  : ""
-              }
-              onClick={() =>
-                setTipoLogin("cliente")
-              }
+              type="button"
+              className={tipoLogin === "cliente" ? "ativo" : ""}
+              onClick={() => setTipoLogin("cliente")}
             >
               <FaUser />
-
               Cliente
             </button>
 
             <button
-              className={
-                tipoLogin === "barbeiro"
-                  ? "ativo"
-                  : ""
-              }
-              onClick={() =>
-                setTipoLogin("barbeiro")
-              }
+              type="button"
+              className={tipoLogin === "barbeiro" ? "ativo" : ""}
+              onClick={() => setTipoLogin("barbeiro")}
             >
               <FaUserTie />
-
               Barbeiro
             </button>
 
@@ -254,56 +269,51 @@ function App() {
 
           <form onSubmit={fazerLogin}>
 
-            <label>Usuário</label>
+            <label htmlFor="usuario">Usuário</label>
 
             <input
+              id="usuario"
               type="text"
-              placeholder={
-                tipoLogin === "barbeiro"
-                  ? "barbeiro"
-                  : "Digite seu nome"
-              }
+              placeholder="Digite seu usuário"
               value={nome}
-              onChange={(e) =>
-                setNome(e.target.value)
-              }
+              onChange={(e) => setNome(e.target.value)}
+              autoComplete="username"
+              required
             />
 
-            <label>Senha</label>
+            <label htmlFor="senha">Senha</label>
 
             <input
+              id="senha"
               type="password"
               placeholder="Digite sua senha"
               value={senha}
-              onChange={(e) =>
-                setSenha(e.target.value)
-              }
+              onChange={(e) => setSenha(e.target.value)}
+              autoComplete="current-password"
+              required
             />
 
             <button
               type="submit"
               className="btn-principal"
             >
-              Entrar
+              Acessar minha conta
             </button>
 
           </form>
 
-          {tipoLogin === "barbeiro" && (
-            <div className="login-teste">
-              Login de teste:
-              <br />
-              usuário: <strong>barbeiro</strong>
-              <br />
-              senha: <strong>1234</strong>
-            </div>
-          )}
+          <footer className="login-footer">
+            Connect Barber Shop
+            <br />
+            Projeto Integrador II - UESPI
+          </footer>
 
         </div>
-
       </div>
-    );
-  }
+
+    </div>
+  );
+}
 
   // ==============================
   // PAINEL CLIENTE
