@@ -1129,3 +1129,31 @@ main h2 {
   background-position: center;
   background-repeat: no-repeat;
 }
+
+/* Responsividade da tela de login */
+
+@media (max-width: 900px) {
+
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+
+  .login-banner {
+    min-height: 320px;
+    padding: 40px 24px;
+  }
+
+  .login-area {
+    min-height: auto;
+    padding: 40px 24px;
+  }
+
+  .banner-content h1 {
+    font-size: 36px;
+  }
+
+  .banner-content p {
+    font-size: 16px;
+  }
+
+}
