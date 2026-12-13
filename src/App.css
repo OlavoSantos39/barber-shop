@@ -1114,3 +1114,18 @@ main h2 {
 .login-area .btn-mostrar-senha:hover {
   color: var(--gold);
 }
+
+/* Imagem de fundo da barbearia */
+
+.login-banner {
+  background-image:
+    linear-gradient(
+      rgba(0, 0, 0, 0.55),
+      rgba(0, 0, 0, 0.75)
+    ),
+    url('/barbearia.png');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
