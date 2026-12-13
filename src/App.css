@@ -1157,3 +1157,54 @@ main h2 {
   }
 
 }
+
+/* Ajustes para celulares menores */
+
+@media (max-width: 480px) {
+
+  .login-banner {
+    min-height: 240px;
+    padding: 28px 20px;
+  }
+
+  .banner-content h1 {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .banner-content p {
+    font-size: 14px;
+  }
+
+  .banner-tag {
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+
+  .login-area {
+    padding: 32px 20px;
+  }
+
+  .login-area .logo {
+    margin-bottom: 28px;
+  }
+
+  .login-intro h2 {
+    font-size: 26px;
+  }
+
+  .login-area .tipo-login button {
+    padding: 12px;
+    font-size: 13px;
+  }
+
+  .login-area form input {
+    font-size: 16px;
+  }
+
+  .login-footer {
+    font-size: 11px;
+  }
+
+}
