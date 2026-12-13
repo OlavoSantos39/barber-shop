@@ -1004,3 +1004,66 @@ main h2 {
 .login-area .tipo-login button svg {
   font-size: 18px;
 }
+
+/* Campos do formulário de login */
+
+.login-area form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-area form label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.login-area form input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  margin-bottom: 8px;
+  transition: border-color 0.3s ease;
+}
+
+.login-area form input::placeholder {
+  color: var(--text-secondary);
+}
+
+.login-area form input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+/* Botão de acesso */
+
+.login-area .btn-principal {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 12px;
+  background: var(--gold);
+  color: #0D0D0D;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.3s ease,
+              transform 0.2s ease;
+}
+
+.login-area .btn-principal:hover {
+  background: var(--gold-hover);
+  transform: translateY(-2px);
+}
+
+.login-area .btn-principal:active {
+  transform: translateY(0);
+}
