@@ -105,33 +105,6 @@ function fazerLogin(e) {
   });
 }
 
-    if (!nome || !senha) {
-      alert("Preencha nome e senha.");
-      return;
-    }
-
-    // Login simples apenas para demonstração.
-    // Depois isso será substituído pelo backend.
-
-    if (tipoLogin === "barbeiro") {
-      if (nome === "barbeiro" && senha === "1234") {
-        setUsuario({
-          nome: "Barbeiro",
-          tipo: "barbeiro",
-        });
-      } else {
-        alert("Login do barbeiro incorreto.");
-      }
-
-      return;
-    }
-
-    setUsuario({
-      nome: nome,
-      tipo: "cliente",
-    });
-  }
-
 function logout() {
   setUsuario(null);
   setNome("");
@@ -268,7 +241,7 @@ if (!usuario) {
       <div className="login-area">
         <div className="login-box">
 
-          <div className="logo">
+          <div className="logo" translate="no">
             <FaCut />
             <div>
               <h1>Connect</h1>
