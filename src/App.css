@@ -916,3 +916,52 @@ main h2 {
   color: #A1A1AA;
   max-width: 440px;
 }
+
+/* Identidade visual do login */
+
+.login-area .logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.login-area .logo svg {
+  font-size: 42px;
+  color: var(--gold);
+}
+
+.login-area .logo h1 {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.login-area .logo span {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  color: var(--text-primary);
+}
+
+/* Introdução do formulário */
+
+.login-intro {
+  margin-bottom: 28px;
+  text-align: left;
+}
+
+.login-intro h2 {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.login-intro p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
