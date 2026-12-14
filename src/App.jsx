@@ -24,6 +24,7 @@ function App() {
   const [mostrarSenha, setMostrarSenha] = useState(false);
   const [erroLogin, setErroLogin] = useState("");
 
+  const [barbeiro, setBarbeiro] = useState("");
   const [servico, setServico] = useState("");
   const [data, setData] = useState("");
   const [hora, setHora] = useState("");
@@ -32,6 +33,25 @@ function App() {
     const dados = localStorage.getItem("agendamentosBarbearia");
     return dados ? JSON.parse(dados) : [];
   });
+
+// Lista de barbeiros
+const barbeiros = [
+  {
+    id: 1,
+    nome: "João",
+    ativo: true,
+  },
+  {
+    id: 2,
+    nome: "Pedro",
+    ativo: true,
+  },
+  {
+    id: 3,
+    nome: "Carlos",
+    ativo: true,
+  },
+];
 
   const servicos = [
     {
@@ -120,17 +140,18 @@ function logout() {
   function criarAgendamento(e) {
     e.preventDefault();
 
-    if (!servico || !data || !hora) {
+    if (!barbeiro || !servico || !data || !hora) {
       alert("Preencha todos os campos.");
       return;
     }
 
-    const horarioOcupado = agendamentos.some(
-      (item) =>
-        item.data === data &&
-        item.hora === hora &&
-        item.status !== "Cancelado"
-    );
+const horarioOcupado = agendamentos.some(
+  (item) =>
+    item.barbeiroId === Number(barbeiro) &&
+    item.data === data &&
+    item.hora === hora &&
+    item.status !== "Cancelado"
+);
 
     if (horarioOcupado) {
       alert("Esse horário já está ocupado.");
@@ -141,10 +162,23 @@ function logout() {
       (item) => item.id === Number(servico)
     );
 
+    const barbeiroSelecionado = barbeiros.find(
+  (item) => item.id === Number(barbeiro) && item.ativo
+);
+
+if (!barbeiroSelecionado) {
+  alert("Selecione um barbeiro válido.");
+  return;
+}
+
     const novoAgendamento = {
       id: Date.now(),
 
       cliente: usuario.nome,
+
+      barbeiroId: barbeiroSelecionado.id,
+
+      barbeiroNome: barbeiroSelecionado.nome,
 
       servico: servicoSelecionado.nome,
 
@@ -159,6 +193,7 @@ function logout() {
 
     setAgendamentos([...agendamentos, novoAgendamento]);
 
+    setBarbeiro("");
     setServico("");
     setData("");
     setHora("");
@@ -392,6 +427,24 @@ if (!usuario) {
             className="form-agendamento"
             onSubmit={criarAgendamento}
           >
+            <label htmlFor="barbeiro">Escolha o barbeiro</label>
+
+<select
+  id="barbeiro"
+  value={barbeiro}
+  onChange={(e) => setBarbeiro(e.target.value)}
+  required
+>
+  <option value="">Selecione um barbeiro</option>
+
+  {barbeiros
+    .filter((item) => item.ativo)
+    .map((item) => (
+      <option key={item.id} value={item.id}>
+        {item.nome}
+      </option>
+    ))}
+</select>
 
             <label>
               Serviço
@@ -485,9 +538,13 @@ if (!usuario) {
                       </h3>
 
                       <p>
+                   <FaUserTie /> Barbeiro: {item.barbeiroNome || "Não informado"}
+                      </p>
+
+                      <p>
                         <FaCalendarAlt />
                         {" "}
-                        {item.data}
+                        {item.data.split("-").reverse().join("/")}
                       </p>
 
                       <p>
@@ -496,9 +553,12 @@ if (!usuario) {
                         {item.hora}
                       </p>
 
-                      <p>
-                        R$ {item.preco}
-                      </p>
+<p className="valor-agendamento">
+  {Number(item.preco).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  })}
+</p>
 
                       <span
                         className={`status ${item.status.toLowerCase()}`}
@@ -584,9 +644,13 @@ if (!usuario) {
                 </p>
 
                 <p>
+                <FaUserTie /> Barbeiro: {item.barbeiroNome || "Não informado"}
+                </p>
+
+                <p>
                   <FaCalendarAlt />
                   {" "}
-                  {item.data}
+                  {item.data.split("-").reverse().join("/")}
                 </p>
 
                 <p>
@@ -595,10 +659,13 @@ if (!usuario) {
                   {item.hora}
                 </p>
 
-                <p>
-                  <strong>Valor:</strong>{" "}
-                  R$ {item.preco}
-                </p>
+
+<p className="valor-agendamento">
+  {Number(item.preco).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  })}
+</p>
 
                 <p>
                   Status:

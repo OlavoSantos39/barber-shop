@@ -1222,3 +1222,12 @@ main h2 {
   font-weight: 500;
   line-height: 1.5;
 }
+
+/* Valor do agendamento */
+.valor-agendamento {
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
